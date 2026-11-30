@@ -17,6 +17,7 @@ If an app set `GOPRIVATE=github.com/kinex-ai-space/*` while the repository was p
 | `clerkauth` | Verifies Clerk RS256 JWTs from the **issuer only**, using `<issuer>/.well-known/jwks.json`, so no Clerk secret is needed. Caches keys, rotates on an unknown `kid` and checks `iss`, `exp`, `nbf` and `azp`. `Config.Leeway` (default 5s) tolerates clock skew. Includes a `net/http` middleware. |
 | `actas`     | Lets the Hub act as a user, as the MCP gateway does: internal key plus `x-user-clerk-id` → your resolver → context. Your handler then serves with that user's own permissions.                                                                                                                    |
 | `kintest`   | `kintest.Run(t, handler, opts)` runs the contract checks the Hub relies on.                                                                                                                                                                                                                       |
+| `kinmcp`    | `kinmcp.NotifyToolsChanged(ctx, cfg)` tells the Hub, in the background on start-up, to re-read the app's MCP tools. Authenticated with the app's internal key; retries while the Hub is down; off when `HubAPIURL` is empty. |
 
 ## Use
 
@@ -36,6 +37,18 @@ router.Any("/api/v1/kin/mcp", gin.WrapH(mcp))
 
 verifier, _ := clerkauth.NewVerifier(clerkauth.Config{Issuer: cfg.ClerkIssuer, AuthorizedParties: []string{cfg.WebOrigin}})
 claims, err := verifier.Verify(ctx, bearerToken)          // or clerkauth.Middleware(verifier)
+```
+
+### Telling the Hub about new MCP tools
+
+Call once on start-up, after the MCP server is set up. Each deploy restarts the app, so the Hub re-reads the tools right after it; it changes nothing when they are the same.
+
+```go
+kinmcp.NotifyToolsChanged(ctx, kinmcp.Config{
+	HubAPIURL:      cfg.WorkspaceAPIURL, // e.g. https://workspace-api.dev.kinhotel.com; empty = off
+	AppSlug:        "NEXUS",
+	InternalAPIKey: cfg.InternalAPIKey,
+})
 ```
 
 ### Applying `sync-user`
