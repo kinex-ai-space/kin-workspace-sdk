@@ -57,6 +57,14 @@ function str(value: unknown): string | undefined {
  *    a user; reactivate without touching grants (treating it as a grant update would
  *    wipe every grant of a re-enabled user).
  */
+function profileField(
+  raw: Record<string, unknown>,
+  key: "displayName" | "language" | "timeZone",
+): string | null | undefined {
+  if (!(key in raw)) return undefined;
+  return str(raw[key]) ?? null;
+}
+
 export class SyncUserRequest {
   private constructor(
     readonly action: "update" | "revoke_all",
@@ -94,6 +102,10 @@ export class SyncUserRequest {
       lastName: str(rawUser.lastName),
       phoneNumber: str(rawUser.phoneNumber),
       clerkUserId: str(rawUser.clerkUserId),
+      // undefined = not sent (legacy Hub); null = the person has not chosen one.
+      displayName: profileField(rawUser, "displayName"),
+      language: profileField(rawUser, "language"),
+      timeZone: profileField(rawUser, "timeZone"),
     };
     const roles = Array.isArray(body.roles)
       ? body.roles.filter((r): r is string => typeof r === "string")

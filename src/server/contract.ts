@@ -103,6 +103,12 @@ export interface KinSyncUser {
   lastName?: string;
   phoneNumber?: string;
   clerkUserId?: string;
+  /** Name the person chose for headers and greetings; null = not chosen (clear it). */
+  displayName?: string | null;
+  /** UI language the person chose ("en" | "vi"); null = not chosen. */
+  language?: string | null;
+  /** IANA time zone the person chose; null = not chosen. */
+  timeZone?: string | null;
 }
 
 export interface KinSyncUserResult {

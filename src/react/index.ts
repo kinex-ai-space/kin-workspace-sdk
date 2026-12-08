@@ -18,3 +18,4 @@ export {
   useWorkspaceSignOut,
   WorkspaceGateState,
 } from "./hooks";
+export { type HubProfileView, useHubLocale, useHubProfile } from "./profile";

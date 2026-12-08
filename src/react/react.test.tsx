@@ -10,6 +10,7 @@ import {
   useWorkspaceGate,
   WorkspaceGateState,
 } from "./hooks";
+import { useHubLocale, useHubProfile } from "./profile";
 
 const HERE = window.location.origin;
 
@@ -171,5 +172,41 @@ describe("useClerkWorkspaceSession", () => {
     expect(result.current).not.toBe(first);
     expect(result.current.isSignedIn).toBe(false);
     expect(result.current.reloadUser).toBe(first.reloadUser);
+  });
+});
+
+describe("useHubProfile / useHubLocale", () => {
+  function profileWrapper(overrides: Partial<WorkspaceSession>) {
+    const value = session(overrides);
+    return ({ children }: { children: ReactNode }) => (
+      <WorkspaceProvider config={{}} session={value}>
+        {children}
+      </WorkspaceProvider>
+    );
+  }
+
+  it("greets by the display name and follows the chosen language", () => {
+    const wrapper = profileWrapper({
+      fullName: "Nguyen Van An",
+      publicMetadata: { profile: { displayName: "Bin", language: "vi", timeZone: null } },
+    });
+    const { result } = renderHook(() => useHubProfile(), { wrapper });
+    expect(result.current.name).toBe("Bin");
+    expect(result.current.locale).toBe("vi");
+    expect(result.current.timeZone).toBeUndefined();
+  });
+
+  it("falls back to the real name when no display name is chosen", () => {
+    const wrapper = profileWrapper({ fullName: "Nguyen Van An", publicMetadata: {} });
+    const { result } = renderHook(() => useHubProfile(), { wrapper });
+    expect(result.current.name).toBe("Nguyen Van An");
+  });
+
+  it("tells the app's i18n library the language and sets <html lang>", () => {
+    const onChange = vi.fn();
+    const wrapper = profileWrapper({ publicMetadata: { profile: { language: "vi" } } });
+    renderHook(() => useHubLocale(onChange), { wrapper });
+    expect(onChange).toHaveBeenCalledWith("vi");
+    expect(document.documentElement.lang).toBe("vi");
   });
 });

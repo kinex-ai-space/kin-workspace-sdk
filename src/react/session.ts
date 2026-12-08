@@ -13,6 +13,8 @@ export interface WorkspaceSession {
   /** Clerk `user.publicMetadata` (holds `allowed_apps`). */
   publicMetadata: unknown;
   primaryEmail: string | null;
+  /** The person's real name in Clerk; optional for sessions built without Clerk hooks. */
+  fullName?: string | null;
   /** Re-reads the Clerk user (publicMetadata changes when the Hub changes a grant). */
   reloadUser(): Promise<void>;
   /** Ends the Clerk session (shared with the Hub and every app). */
@@ -30,6 +32,7 @@ interface ClerkAuthLike {
 interface ClerkUserResourceLike {
   publicMetadata: unknown;
   primaryEmailAddress?: { emailAddress: string } | null;
+  fullName?: string | null;
   reload(): Promise<unknown>;
 }
 interface ClerkUserLike {
@@ -74,9 +77,20 @@ export function useClerkWorkspaceSession(hooks: ClerkHooks): WorkspaceSession {
   const userId = auth.userId ?? null;
   const publicMetadata = user?.publicMetadata ?? null;
   const primaryEmail = user?.primaryEmailAddress?.emailAddress ?? null;
+  const fullName = user?.fullName ?? null;
   const session = clerk.session ?? null;
   return useMemo(
-    () => ({ isLoaded, isSignedIn, userId, publicMetadata, primaryEmail, reloadUser, signOut, session }),
-    [isLoaded, isSignedIn, userId, publicMetadata, primaryEmail, reloadUser, signOut, session],
+    () => ({
+      isLoaded,
+      isSignedIn,
+      userId,
+      publicMetadata,
+      primaryEmail,
+      fullName,
+      reloadUser,
+      signOut,
+      session,
+    }),
+    [isLoaded, isSignedIn, userId, publicMetadata, primaryEmail, fullName, reloadUser, signOut, session],
   );
 }

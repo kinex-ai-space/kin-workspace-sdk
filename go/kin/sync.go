@@ -37,6 +37,21 @@ type User struct {
 	PhoneNumber string `json:"phoneNumber,omitempty"`
 	// ClerkUserID lets the app link the account without a Clerk round-trip.
 	ClerkUserID string `json:"clerkUserId,omitempty"`
+	// DisplayName is the name the person chose for headers and greetings; lists keep
+	// FullName. nil = not chosen (the Hub sends null): clear any stored value.
+	DisplayName *string `json:"displayName,omitempty"`
+	// Language is the UI language the person chose: "en" or "vi"; nil = not chosen.
+	Language *string `json:"language,omitempty"`
+	// TimeZone is the IANA time zone the person chose; nil = not chosen.
+	TimeZone *string `json:"timeZone,omitempty"`
+}
+
+// PreferredName is the name to greet the person by: the display name, else the full name.
+func (u User) PreferredName() string {
+	if u.DisplayName != nil && *u.DisplayName != "" {
+		return *u.DisplayName
+	}
+	return u.FullName
 }
 
 // SyncUserRequest is the body of POST /kin/sync-user. The Hub sends it from a retried

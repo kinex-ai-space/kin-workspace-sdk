@@ -18,7 +18,7 @@ It also does not depend on a Clerk package version. The app passes its own Clerk
 The SDK is public on npmjs.com as `@kinex-ai/workspace-sdk` (the npm scope `@kinex` was not available). Apps import it as `@kinex/workspace-sdk` through an npm alias, so no import changes and no token or `.npmrc` entry are needed:
 
 ```bash
-npm install "@kinex/workspace-sdk@npm:@kinex-ai/workspace-sdk@^0.2.1"   # or pnpm add / bun add
+npm install "@kinex/workspace-sdk@npm:@kinex-ai/workspace-sdk@^0.3.0"   # or pnpm add / bun add
 ```
 
 Releases up to 0.2.0 were published privately to GitHub Packages as `@kinex-ai-space/workspace-sdk`. Point the alias at `@kinex-ai/workspace-sdk` instead and drop the GitHub Packages lines from `.npmrc`.
@@ -124,6 +124,32 @@ function Protected({ children }) {
 | `useWorkspaceGate()`                    | `{ state, signInUrl }`. `state` is `loading`, `signed_out`, `no_app_access` or `ready`.                                                       |
 | `useClerkTokenGetter(template?)`        | A `TokenGetter` over the current session.                                                                                                     |
 | `useWorkspaceSignOut(clearLocalState?)` | `(redirectUrl?) => Promise<void>`                                                                                                             |
+| `useHubProfile()`                       | `{ profile, name, locale, timeZone }`. `name` = display name, else real name, else email.                                                     |
+| `useHubLocale(onChange?, { cookieDomain? })` | The locale (`"en"` or `"vi"`). Calls `onChange(locale)` now and on every change, sets `<html lang>`, remembers it in a cookie.          |
+
+### Profile: display name, language, time zone
+
+A person chooses these on their Hub profile. The Hub writes them to Clerk `publicMetadata.profile` and sends them in `sync-user`. Show `name` in the header, avatar and greeting (lists keep the real name), and drive the app's language with `useHubLocale`:
+
+```tsx
+import i18n from "./i18n"; // react-i18next, next-intl, …
+import { chromeText } from "@kinex/workspace-sdk";
+import { useHubLocale, useHubProfile, useLiveUserRefresh } from "@kinex/workspace-sdk/react";
+
+function Header() {
+  useLiveUserRefresh(); // a change in the Hub shows up when the tab regains focus
+  const locale = useHubLocale((next) => void i18n.changeLanguage(next));
+  const { name } = useHubProfile();
+  return (
+    <header>
+      {chromeText(locale, "welcome", { name })}
+      <button>{chromeText(locale, "signOut")}</button>
+    </header>
+  );
+}
+```
+
+`chromeText` / `chromeMessages` hold the words every app frame shares (sign out, my profile, switch app, welcome…) in English and Vietnamese, so an app without its own translations still follows the person's language. Without React: `parseHubProfile(publicMetadata)`, `preferredName`, `resolveHubLocale`.
 
 ## Server (Node)
 
