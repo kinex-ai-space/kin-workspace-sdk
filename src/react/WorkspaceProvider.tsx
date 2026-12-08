@@ -58,6 +58,11 @@ export function WorkspaceProvider({
   );
 }
 
+/** The Workspace context, or null outside `<WorkspaceProvider>` (apps with a non-Clerk mode). */
+export function useOptionalWorkspaceContext(): WorkspaceContextValue | null {
+  return useContext(WorkspaceContext);
+}
+
 export function useWorkspaceContext(): WorkspaceContextValue {
   const value = useContext(WorkspaceContext);
   if (!value)

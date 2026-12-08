@@ -8,7 +8,7 @@ import {
   readLocaleCookie,
   resolveHubLocale,
 } from "../core/hubProfile";
-import { useWorkspaceContext } from "./WorkspaceProvider";
+import { useOptionalWorkspaceContext } from "./WorkspaceProvider";
 
 export interface HubProfileView {
   /** What the person chose on their Hub profile (null fields = not chosen). */
@@ -32,10 +32,14 @@ function rememberedLocale(): string | null {
 /**
  * The signed-in person's Hub profile. It follows changes made in the Hub once the Clerk
  * user is re-read; mount `useLiveUserRefresh` (or call `session.reloadUser`) for that.
+ * Outside `<WorkspaceProvider>` (an app's non-Clerk sign-in mode) nothing is chosen and
+ * `name` is empty, so the app keeps showing its own user name.
  */
 export function useHubProfile(): HubProfileView {
-  const { session } = useWorkspaceContext();
-  const { publicMetadata, fullName, primaryEmail } = session;
+  const session = useOptionalWorkspaceContext()?.session;
+  const publicMetadata = session?.publicMetadata ?? null;
+  const fullName = session?.fullName ?? null;
+  const primaryEmail = session?.primaryEmail ?? null;
   return useMemo(() => {
     const profile = parseHubProfile(publicMetadata);
     return {

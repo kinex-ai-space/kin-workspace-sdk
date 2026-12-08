@@ -202,6 +202,12 @@ describe("useHubProfile / useHubLocale", () => {
     expect(result.current.name).toBe("Nguyen Van An");
   });
 
+  it("works outside the provider, choosing nothing", () => {
+    const { result } = renderHook(() => useHubProfile());
+    expect(result.current.profile.displayName).toBeNull();
+    expect(result.current.name).toBe("");
+  });
+
   it("tells the app's i18n library the language and sets <html lang>", () => {
     const onChange = vi.fn();
     const wrapper = profileWrapper({ publicMetadata: { profile: { language: "vi" } } });
