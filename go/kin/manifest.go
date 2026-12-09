@@ -109,6 +109,19 @@ type Constraint struct {
 	Expression string `json:"expression,omitempty"`
 }
 
+// Action is one entry of the app's action catalogue: something a person may be allowed
+// to do in the app, checked on the app's server. Codes are "<app slug>:<area>:<verb>",
+// e.g. "nexus:tasks:assign"; the Hub refuses codes that do not start with the app slug.
+type Action struct {
+	Code        string `json:"code"`
+	Label       string `json:"label"`
+	Description string `json:"description,omitempty"`
+	// Scopes the action may be granted at, e.g. "workspace", "project". Empty = no scope.
+	Scopes []string `json:"scopes,omitempty"`
+	// Locked actions are always on for their holders and cannot be unticked in the Hub.
+	Locked bool `json:"locked,omitempty"`
+}
+
 // App identifies the app in its manifest.
 type App struct {
 	Slug string `json:"slug,omitempty"`
@@ -127,6 +140,8 @@ type Manifest struct {
 	// raw JSON: the shape is rich and app-specific (see the Hub developer docs).
 	Resources           json.RawMessage `json:"resources,omitempty"`
 	ExistingUsersSource *OptionsSource  `json:"existingUsersSource,omitempty"`
+	// Actions is the app's action catalogue (optional). An app that omits it is still valid.
+	Actions []Action `json:"actions,omitempty"`
 }
 
 // Version is a short content hash of v (typically the surfaces), so the manifest

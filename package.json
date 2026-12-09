@@ -1,6 +1,6 @@
 {
   "name": "@kinex-ai/workspace-sdk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "KiNex Workspace Hub integration. Frontend: allowed_apps, app access gate, app switcher data, Clerk token and sign-in helpers (headless, Clerk-version independent). Server (Node): Kin contract types, sync-user parsing, internal key check, issuer-only Clerk JWT verification.",
   "license": "MIT",
   "repository": {

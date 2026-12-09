@@ -64,6 +64,20 @@ export interface KinConstraint {
   expression?: string;
 }
 
+/**
+ * One entry of the app's action catalogue. Codes are `<app slug>:<area>:<verb>`,
+ * e.g. `nexus:tasks:assign`; the Hub refuses codes that do not start with the app slug.
+ */
+export interface KinAction {
+  code: string;
+  label: string;
+  description?: string;
+  /** Scopes the action may be granted at, e.g. "workspace", "project". */
+  scopes?: string[];
+  /** Always on for its holders; cannot be unticked in the Hub. */
+  locked?: boolean;
+}
+
 export interface KinManifest {
   /** Bump when surfaces change; `manifestVersion()` computes a content hash. */
   version: string;
@@ -73,6 +87,8 @@ export interface KinManifest {
   /** App-managed CRUD resources rendered as Hub tabs (see the Hub developer docs). */
   resources?: unknown[];
   existingUsersSource?: KinOptionsSource;
+  /** The app's action catalogue (optional). */
+  actions?: KinAction[];
 }
 
 export interface KinScopedRoleEntry {
