@@ -153,7 +153,7 @@ function Header() {
 
 ### Company settings
 
-The Hub also writes the organization's settings to `publicMetadata.org_settings` and re-pushes everyone when an admin changes them. `parseOrgSettings(publicMetadata)` reads them (`requireTwoFactor`, `defaultLanguage`, `defaultTimeZone`; malformed values count as not set). `withOrgDefaults(parseHubProfile(md), parseOrgSettings(md))` fills a person's unset language and time zone from the organization. `needsTwoStepVerification(settings, sessionClaims)` is true when the organization requires two-step verification and Clerk's `fva` claim shows no second factor in this session.
+The Hub also writes the organization's settings to `publicMetadata.org_settings` and re-pushes everyone when an admin changes them. `parseOrgSettings(publicMetadata)` reads them (`defaultLanguage`, `defaultTimeZone`; malformed values count as not set). `withOrgDefaults(parseHubProfile(md), parseOrgSettings(md))` fills a person's unset language and time zone from the organization.
 
 ## Server (Node)
 

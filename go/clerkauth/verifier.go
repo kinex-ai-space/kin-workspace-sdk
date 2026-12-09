@@ -46,8 +46,6 @@ type Claims struct {
 	FirstName string `json:"first_name,omitempty"`
 	LastName  string `json:"last_name,omitempty"`
 	AZP       string `json:"azp,omitempty"`
-	// FVA is Clerk's factor-verification age: [first, second] factor in minutes, -1 = none.
-	FVA []int `json:"fva,omitempty"`
 	// OrgSettings is the Hub's company settings, when the JWT template carries
 	// `"org_settings": "{{user.public_metadata.org_settings}}"`.
 	OrgSettings orgsettings.Settings `json:"org_settings"`

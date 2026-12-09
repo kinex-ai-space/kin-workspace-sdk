@@ -11,8 +11,6 @@ import {
 } from "./hubProfile";
 
 export interface OrgSettings {
-  /** The organization wants two-step verification at sign-in. */
-  requireTwoFactor: boolean;
   /** Language for people who chose none; null = not set (use the browser's). */
   defaultLanguage: HubLocale | null;
   /** IANA time zone for people who chose none; null = not set (use the browser's). */
@@ -20,7 +18,6 @@ export interface OrgSettings {
 }
 
 export const EMPTY_ORG_SETTINGS: OrgSettings = {
-  requireTwoFactor: false,
   defaultLanguage: null,
   defaultTimeZone: null,
 };
@@ -40,7 +37,6 @@ export function parseOrgSettings(publicMetadata: unknown): OrgSettings {
       ? raw.default_time_zone.trim()
       : "";
   return {
-    requireTwoFactor: raw.require_two_factor === true,
     defaultLanguage: isHubLocale(raw.default_language)
       ? raw.default_language
       : null,
@@ -58,19 +54,4 @@ export function withOrgDefaults(
     language: profile.language ?? settings.defaultLanguage,
     timeZone: profile.timeZone ?? settings.defaultTimeZone,
   };
-}
-
-/**
- * True when the organization requires two-step verification and this session has not
- * passed a second factor. Reads Clerk's `fva` session claim: `[firstFactorAgeMinutes,
- * secondFactorAgeMinutes]`, where -1 (or no claim) means no second factor yet.
- */
-export function needsTwoStepVerification(
-  settings: Pick<OrgSettings, "requireTwoFactor">,
-  sessionClaims: unknown,
-): boolean {
-  if (!settings.requireTwoFactor) return false;
-  const fva = isRecord(sessionClaims) ? sessionClaims.fva : undefined;
-  if (!Array.isArray(fva) || typeof fva[1] !== "number") return true;
-  return fva[1] < 0;
 }

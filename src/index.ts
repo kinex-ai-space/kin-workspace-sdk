@@ -49,7 +49,6 @@ export {
 } from "./core/hubProfile";
 export {
   EMPTY_ORG_SETTINGS,
-  needsTwoStepVerification,
   type OrgSettings,
   parseOrgSettings,
   withOrgDefaults,

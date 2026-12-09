@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   EMPTY_ORG_SETTINGS,
-  needsTwoStepVerification,
   parseOrgSettings,
   withOrgDefaults,
 } from "./orgSettings";
@@ -9,7 +8,6 @@ import {
 const written = {
   allowed_apps: [],
   org_settings: {
-    require_two_factor: true,
     default_language: "vi",
     default_time_zone: "Asia/Ho_Chi_Minh",
   },
@@ -18,7 +16,6 @@ const written = {
 describe("parseOrgSettings", () => {
   it("reads the settings the Hub writes", () => {
     expect(parseOrgSettings(written)).toEqual({
-      requireTwoFactor: true,
       defaultLanguage: "vi",
       defaultTimeZone: "Asia/Ho_Chi_Minh",
     });
@@ -32,7 +29,6 @@ describe("parseOrgSettings", () => {
     expect(
       parseOrgSettings({
         org_settings: {
-          require_two_factor: "yes",
           default_language: "fr",
           default_time_zone: "Mars/Base",
         },
@@ -54,24 +50,5 @@ describe("withOrgDefaults", () => {
       language: "en",
       timeZone: "Asia/Ho_Chi_Minh",
     });
-  });
-});
-
-describe("needsTwoStepVerification", () => {
-  const required = { requireTwoFactor: true };
-
-  it("never asks when the organization does not require it", () => {
-    expect(
-      needsTwoStepVerification({ requireTwoFactor: false }, { fva: [1, -1] }),
-    ).toBe(false);
-  });
-
-  it("asks when the session has no second factor", () => {
-    expect(needsTwoStepVerification(required, { fva: [3, -1] })).toBe(true);
-    expect(needsTwoStepVerification(required, {})).toBe(true);
-  });
-
-  it("lets a session that passed a second factor through", () => {
-    expect(needsTwoStepVerification(required, { fva: [3, 3] })).toBe(false);
   });
 });

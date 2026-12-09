@@ -11,8 +11,6 @@ import (
 
 // Settings are the organization's settings for one person. The zero value means "not set".
 type Settings struct {
-	// RequireTwoFactor: the organization wants two-step verification at sign-in.
-	RequireTwoFactor bool
 	// DefaultLanguage ("en" or "vi") for people who chose none; "" = not set.
 	DefaultLanguage string
 	// DefaultTimeZone (IANA) for people who chose none; "" = not set.
@@ -20,9 +18,8 @@ type Settings struct {
 }
 
 type wire struct {
-	RequireTwoFactor json.RawMessage `json:"require_two_factor"`
-	DefaultLanguage  json.RawMessage `json:"default_language"`
-	DefaultTimeZone  json.RawMessage `json:"default_time_zone"`
+	DefaultLanguage json.RawMessage `json:"default_language"`
+	DefaultTimeZone json.RawMessage `json:"default_time_zone"`
 }
 
 var languages = map[string]bool{"en": true, "vi": true}
@@ -34,10 +31,6 @@ func (s *Settings) UnmarshalJSON(data []byte) error {
 	var raw wire
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return nil
-	}
-	var required bool
-	if json.Unmarshal(raw.RequireTwoFactor, &required) == nil {
-		s.RequireTwoFactor = required
 	}
 	var language string
 	if json.Unmarshal(raw.DefaultLanguage, &language) == nil && languages[language] {
@@ -60,14 +53,4 @@ func FromPublicMetadata(publicMetadata []byte) Settings {
 	}
 	_ = json.Unmarshal(publicMetadata, &doc)
 	return doc.OrgSettings
-}
-
-// NeedsTwoStepVerification is true when the organization requires two-step verification
-// and the session has not passed a second factor. fva is Clerk's session claim
-// [firstFactorAgeMinutes, secondFactorAgeMinutes]; -1 or a missing claim means none yet.
-func (s Settings) NeedsTwoStepVerification(fva []int) bool {
-	if !s.RequireTwoFactor {
-		return false
-	}
-	return len(fva) < 2 || fva[1] < 0
 }
