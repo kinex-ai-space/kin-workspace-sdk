@@ -18,6 +18,7 @@ If an app set `GOPRIVATE=github.com/kinex-ai-space/*` while the repository was p
 | `actas`     | Lets the Hub act as a user, as the MCP gateway does: internal key plus `x-user-clerk-id` → your resolver → context. Your handler then serves with that user's own permissions.                                                                                                                    |
 | `kintest`   | `kintest.Run(t, handler, opts)` runs the contract checks the Hub relies on.                                                                                                                                                                                                                       |
 | `kinmcp`    | `kinmcp.NotifyToolsChanged(ctx, cfg)` tells the Hub, in the background on start-up, to re-read the app's MCP tools. Authenticated with the app's internal key; retries while the Hub is down; off when `HubAPIURL` is empty. |
+| `orgsettings` | Company settings the Hub shares in Clerk `public_metadata.org_settings`: `FromPublicMetadata`, and `Settings.NeedsTwoStepVerification(fva)` against Clerk's `fva` claim. `clerkauth.Claims` carries `FVA` and `OrgSettings` when the `hub-api` JWT template adds `"org_settings": "{{user.public_metadata.org_settings}}"`. |
 
 ## Use
 
