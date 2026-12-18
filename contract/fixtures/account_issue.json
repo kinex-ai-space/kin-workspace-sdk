@@ -1,0 +1,7 @@
+[
+  { "name": "string code with email", "body": { "error": "account_not_linked", "email": "lan@example.com" }, "expected": { "reason": "account_not_linked", "email": "lan@example.com" } },
+  { "name": "nested code", "body": { "error": { "code": "account_inactive" } }, "expected": { "reason": "account_inactive", "email": null } },
+  { "name": "clerk_user_not_provisioned maps to not linked", "body": { "error": "clerk_user_not_provisioned" }, "expected": { "reason": "account_not_linked", "email": null } },
+  { "name": "unknown code", "body": { "error": "other" }, "expected": null },
+  { "name": "null body", "body": null, "expected": null }
+]

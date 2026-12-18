@@ -1,0 +1,20 @@
+[
+  {
+    "name": "own choices win",
+    "profile": { "displayName": "Lan", "language": "en", "timeZone": "Asia/Tokyo" },
+    "settings": { "defaultLanguage": "vi", "defaultTimeZone": "Asia/Ho_Chi_Minh" },
+    "expected": { "displayName": "Lan", "language": "en", "timeZone": "Asia/Tokyo" }
+  },
+  {
+    "name": "org defaults fill unset values",
+    "profile": { "displayName": null, "language": null, "timeZone": null },
+    "settings": { "defaultLanguage": "vi", "defaultTimeZone": "Asia/Ho_Chi_Minh" },
+    "expected": { "displayName": null, "language": "vi", "timeZone": "Asia/Ho_Chi_Minh" }
+  },
+  {
+    "name": "nothing set anywhere",
+    "profile": { "displayName": null, "language": null, "timeZone": null },
+    "settings": { "defaultLanguage": null, "defaultTimeZone": null },
+    "expected": { "displayName": null, "language": null, "timeZone": null }
+  }
+]

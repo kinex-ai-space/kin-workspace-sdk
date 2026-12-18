@@ -1,0 +1,6 @@
+[
+  { "name": "profile wins", "profileLanguage": "en", "deviceLanguages": ["vi-VN"], "expected": "en" },
+  { "name": "device vi-VN then en", "profileLanguage": null, "deviceLanguages": ["vi-VN", "en"], "expected": "vi" },
+  { "name": "unsupported device language falls back to en", "profileLanguage": null, "deviceLanguages": ["fr"], "expected": "en" },
+  { "name": "no device languages", "profileLanguage": null, "deviceLanguages": [], "expected": "en" }
+]

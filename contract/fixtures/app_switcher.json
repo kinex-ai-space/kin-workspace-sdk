@@ -1,0 +1,34 @@
+[
+  {
+    "name": "current, available and no-access apps",
+    "publicMetadata": { "allowed_apps": [
+      { "id": "here", "name": "Here", "baseUrl": "https://here.example.com" },
+      { "id": "other", "name": "Other", "baseUrl": "https://other.example.com" },
+      { "id": "locked", "name": "Locked", "baseUrl": "https://locked.example.com", "access": false }
+    ] },
+    "currentOrigin": "https://here.example.com",
+    "originAliases": [],
+    "expectedItems": [
+      { "id": "here", "status": "current", "href": null },
+      { "id": "other", "status": "available", "href": "https://other.example.com" },
+      { "id": "locked", "status": "no_access", "href": null }
+    ],
+    "expectedHasAccess": true
+  },
+  {
+    "name": "matches through an origin alias",
+    "publicMetadata": { "allowed_apps": [ { "id": "here", "name": "Here", "baseUrl": "https://here.example.com" } ] },
+    "currentOrigin": "http://localhost:5173",
+    "originAliases": ["https://here.example.com/some/path"],
+    "expectedItems": [ { "id": "here", "status": "current", "href": null } ],
+    "expectedHasAccess": true
+  },
+  {
+    "name": "a different port does not match",
+    "publicMetadata": { "allowed_apps": [ { "id": "here", "name": "Here", "baseUrl": "http://localhost:5173" } ] },
+    "currentOrigin": "http://localhost:3000",
+    "originAliases": [],
+    "expectedItems": [ { "id": "here", "status": "available", "href": "http://localhost:5173" } ],
+    "expectedHasAccess": false
+  }
+]

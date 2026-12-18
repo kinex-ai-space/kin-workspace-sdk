@@ -1,0 +1,33 @@
+[
+  {
+    "name": "full profile",
+    "publicMetadata": { "profile": { "displayName": "  Lan  ", "language": "vi", "timeZone": "Asia/Ho_Chi_Minh" } },
+    "expected": { "displayName": "Lan", "language": "vi", "timeZone": "Asia/Ho_Chi_Minh" }
+  },
+  {
+    "name": "unknown language is not chosen",
+    "publicMetadata": { "profile": { "language": "fr" } },
+    "expected": { "displayName": null, "language": null, "timeZone": null }
+  },
+  {
+    "name": "unknown time zone",
+    "publicMetadata": { "profile": { "timeZone": "Mars/Base" } },
+    "expected": { "displayName": null, "language": null, "timeZone": null },
+    "expectedDart": { "displayName": null, "language": null, "timeZone": "Mars/Base" }
+  },
+  {
+    "name": "blank strings are not chosen",
+    "publicMetadata": { "profile": { "displayName": "   ", "timeZone": " " } },
+    "expected": { "displayName": null, "language": null, "timeZone": null }
+  },
+  {
+    "name": "profile is not an object",
+    "publicMetadata": { "profile": "Lan" },
+    "expected": { "displayName": null, "language": null, "timeZone": null }
+  },
+  {
+    "name": "null metadata",
+    "publicMetadata": null,
+    "expected": { "displayName": null, "language": null, "timeZone": null }
+  }
+]

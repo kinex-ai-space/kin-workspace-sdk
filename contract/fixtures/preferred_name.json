@@ -1,0 +1,6 @@
+[
+  { "name": "display name wins", "displayName": "Lan", "fullName": "Nguyen Lan", "email": "lan@example.com", "expected": "Lan" },
+  { "name": "full name when no display name", "displayName": null, "fullName": " Nguyen Lan ", "email": "lan@example.com", "expected": "Nguyen Lan" },
+  { "name": "email when no names", "displayName": null, "fullName": "  ", "email": "lan@example.com", "expected": "lan@example.com" },
+  { "name": "empty when nothing is known", "displayName": null, "fullName": null, "email": null, "expected": "" }
+]
