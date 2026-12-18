@@ -57,6 +57,7 @@ describe("parseAllowedApps", () => {
       access: true,
       color: null,
       description: null,
+      iconUrl: null,
     });
     expect(apps[2]?.access).toBe(false);
   });
@@ -75,6 +76,45 @@ describe("parseAllowedApps", () => {
         access: true,
       }),
     ]);
+  });
+
+  it("reads iconUrl (camelCase or snake_case) and keeps only http(s) URLs", () => {
+    const entry = (extra: Record<string, unknown>) => ({
+      id: "i",
+      name: "Icon",
+      baseUrl: "https://icon.example.com",
+      ...extra,
+    });
+    const iconOf = (extra: Record<string, unknown>) =>
+      parseAllowedApps({ allowed_apps: [entry(extra)] })[0]?.iconUrl;
+    expect(iconOf({ iconUrl: "https://cdn.example.com/a.png" })).toBe(
+      "https://cdn.example.com/a.png",
+    );
+    expect(iconOf({ icon_url: "http://cdn.example.com/b.svg" })).toBe(
+      "http://cdn.example.com/b.svg",
+    );
+    expect(iconOf({})).toBeNull();
+    expect(iconOf({ iconUrl: "javascript:alert(1)" })).toBeNull();
+    expect(iconOf({ iconUrl: "data:image/png;base64,AAAA" })).toBeNull();
+    expect(iconOf({ iconUrl: "/icons/a.png" })).toBeNull();
+    expect(iconOf({ iconUrl: 42 })).toBeNull();
+  });
+
+  it("carries iconUrl into app switcher items", () => {
+    const [item] = appSwitcherItems(
+      parseAllowedApps({
+        allowed_apps: [
+          {
+            id: "i",
+            name: "Icon",
+            baseUrl: "https://icon.example.com",
+            iconUrl: "https://cdn.example.com/a.png",
+          },
+        ],
+      }),
+      { currentOrigin: "https://other.example.com" },
+    );
+    expect(item?.iconUrl).toBe("https://cdn.example.com/a.png");
   });
 
   it("returns [] for anything that is not metadata with a list", () => {
