@@ -15,6 +15,8 @@ export interface WorkspaceAllowedApp {
   access: boolean;
   color: string | null;
   description: string | null;
+  /** Absolute http(s) URL of the app icon, or null when unset or not http(s). */
+  iconUrl: string | null;
 }
 
 /** Which origins count as "this app". */
@@ -51,6 +53,18 @@ export function originOf(url: string | null | undefined): string | null {
   }
 }
 
+/** The value when it is an absolute http(s) URL, else null (blocks javascript:, data:, relative paths). */
+function readHttpUrl(...values: unknown[]): string | null {
+  const url = readString(...values);
+  if (!url) return null;
+  try {
+    const { protocol } = new URL(url);
+    return protocol === "http:" || protocol === "https:" ? url : null;
+  } catch {
+    return null;
+  }
+}
+
 function toAllowedApp(raw: unknown, index: number): WorkspaceAllowedApp | null {
   if (!isRecord(raw)) return null;
   const baseUrl = readString(raw.baseUrl, raw.base_url, raw.url);
@@ -65,6 +79,7 @@ function toAllowedApp(raw: unknown, index: number): WorkspaceAllowedApp | null {
     access: typeof raw.access === "boolean" ? raw.access : true,
     color: readString(raw.color),
     description: readString(raw.description),
+    iconUrl: readHttpUrl(raw.iconUrl, raw.icon_url),
   };
 }
 
