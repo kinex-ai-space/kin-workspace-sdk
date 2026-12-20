@@ -14,6 +14,7 @@ class WorkspaceAllowedApp {
     required this.access,
     this.color,
     this.description,
+    this.iconUrl,
   });
 
   final String id;
@@ -27,6 +28,9 @@ class WorkspaceAllowedApp {
   final String? color;
   final String? description;
 
+  /// Absolute http(s) URL of the app icon, or null when unset or not http(s).
+  final String? iconUrl;
+
   Map<String, Object?> toJson() => {
     'id': id,
     'name': name,
@@ -35,6 +39,7 @@ class WorkspaceAllowedApp {
     'access': access,
     'color': color,
     'description': description,
+    'iconUrl': iconUrl,
   };
 }
 
@@ -66,6 +71,17 @@ String? _readString(List<Object?> values) {
     if (value is String && value.trim().isNotEmpty) return value.trim();
   }
   return null;
+}
+
+/// First non-blank string among [values] that is an absolute http(s) URL.
+String? _readHttpUrl(List<Object?> values) {
+  final url = _readString(values);
+  final uri = url == null ? null : Uri.tryParse(url);
+  return uri != null &&
+          uri.hasAuthority &&
+          _defaultPorts.containsKey(uri.scheme.toLowerCase())
+      ? url
+      : null;
 }
 
 /// Lower-cased `scheme://host[:port]` of an http(s) URL, or null when [url] is
@@ -100,6 +116,7 @@ WorkspaceAllowedApp? _toAllowedApp(Object? raw, int index) {
     access: access is bool ? access : true,
     color: _readString([raw['color']]),
     description: _readString([raw['description']]),
+    iconUrl: _readHttpUrl([raw['iconUrl'], raw['icon_url']]),
   );
 }
 

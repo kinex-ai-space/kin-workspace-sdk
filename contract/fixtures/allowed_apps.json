@@ -5,28 +5,28 @@
       { "id": "a1", "name": "Chat", "slug": "Chat_VN", "baseUrl": "https://chat.example.com", "access": true, "color": "#112233", "description": "Team chat" }
     ] },
     "expected": [
-      { "id": "a1", "name": "Chat", "slug": "chat_vn", "baseUrl": "https://chat.example.com", "access": true, "color": "#112233", "description": "Team chat" }
+      { "id": "a1", "name": "Chat", "slug": "chat_vn", "baseUrl": "https://chat.example.com", "access": true, "color": "#112233", "description": "Team chat", "iconUrl": null }
     ]
   },
   {
     "name": "camelCase key allowedApps",
     "publicMetadata": { "allowedApps": [ { "id": "a1", "name": "Chat", "baseUrl": "https://chat.example.com" } ] },
     "expected": [
-      { "id": "a1", "name": "Chat", "slug": "", "baseUrl": "https://chat.example.com", "access": true, "color": null, "description": null }
+      { "id": "a1", "name": "Chat", "slug": "", "baseUrl": "https://chat.example.com", "access": true, "color": null, "description": null, "iconUrl": null }
     ]
   },
   {
     "name": "aliases base_url, appId, label, key",
     "publicMetadata": { "allowed_apps": [ { "appId": "a2", "label": "Docs", "key": "DOCS", "base_url": "https://docs.example.com" } ] },
     "expected": [
-      { "id": "a2", "name": "Docs", "slug": "docs", "baseUrl": "https://docs.example.com", "access": true, "color": null, "description": null }
+      { "id": "a2", "name": "Docs", "slug": "docs", "baseUrl": "https://docs.example.com", "access": true, "color": null, "description": null, "iconUrl": null }
     ]
   },
   {
     "name": "aliases url and app_id",
     "publicMetadata": { "allowed_apps": [ { "app_id": "a3", "name": "Wiki", "url": "https://wiki.example.com" } ] },
     "expected": [
-      { "id": "a3", "name": "Wiki", "slug": "", "baseUrl": "https://wiki.example.com", "access": true, "color": null, "description": null }
+      { "id": "a3", "name": "Wiki", "slug": "", "baseUrl": "https://wiki.example.com", "access": true, "color": null, "description": null, "iconUrl": null }
     ]
   },
   {
@@ -37,7 +37,7 @@
       { "id": "a3", "name": "Ok", "baseUrl": "https://ok.example.com" }
     ] },
     "expected": [
-      { "id": "a3", "name": "Ok", "slug": "", "baseUrl": "https://ok.example.com", "access": true, "color": null, "description": null }
+      { "id": "a3", "name": "Ok", "slug": "", "baseUrl": "https://ok.example.com", "access": true, "color": null, "description": null, "iconUrl": null }
     ]
   },
   {
@@ -47,17 +47,34 @@
       { "id": "a1", "name": "Second", "baseUrl": "https://second.example.com" }
     ] },
     "expected": [
-      { "id": "a1", "name": "First", "slug": "", "baseUrl": "https://first.example.com", "access": true, "color": null, "description": null }
+      { "id": "a1", "name": "First", "slug": "", "baseUrl": "https://first.example.com", "access": true, "color": null, "description": null, "iconUrl": null }
     ]
   },
   {
     "name": "access false is kept",
     "publicMetadata": { "allowed_apps": [ { "id": "a1", "name": "Locked", "baseUrl": "https://locked.example.com", "access": false } ] },
     "expected": [
-      { "id": "a1", "name": "Locked", "slug": "", "baseUrl": "https://locked.example.com", "access": false, "color": null, "description": null }
+      { "id": "a1", "name": "Locked", "slug": "", "baseUrl": "https://locked.example.com", "access": false, "color": null, "description": null, "iconUrl": null }
     ]
   },
   { "name": "null metadata", "publicMetadata": null, "expected": [] },
   { "name": "array metadata", "publicMetadata": [], "expected": [] },
-  { "name": "string metadata", "publicMetadata": "allowed_apps", "expected": [] }
+  { "name": "string metadata", "publicMetadata": "allowed_apps", "expected": [] },
+  {
+    "name": "iconUrl reads camelCase or snake_case and keeps only http(s) URLs",
+    "publicMetadata": { "allowed_apps": [
+      { "id": "i1", "name": "A", "baseUrl": "https://a.example.com", "iconUrl": "https://cdn.example.com/a.png" },
+      { "id": "i2", "name": "B", "baseUrl": "https://b.example.com", "icon_url": "http://cdn.example.com/b.svg" },
+      { "id": "i3", "name": "C", "baseUrl": "https://c.example.com", "iconUrl": "javascript:alert(1)" },
+      { "id": "i4", "name": "D", "baseUrl": "https://d.example.com", "iconUrl": "/icons/d.png" },
+      { "id": "i5", "name": "E", "baseUrl": "https://e.example.com", "iconUrl": 42 }
+    ] },
+    "expected": [
+      { "id": "i1", "name": "A", "slug": "", "baseUrl": "https://a.example.com", "access": true, "color": null, "description": null, "iconUrl": "https://cdn.example.com/a.png" },
+      { "id": "i2", "name": "B", "slug": "", "baseUrl": "https://b.example.com", "access": true, "color": null, "description": null, "iconUrl": "http://cdn.example.com/b.svg" },
+      { "id": "i3", "name": "C", "slug": "", "baseUrl": "https://c.example.com", "access": true, "color": null, "description": null, "iconUrl": null },
+      { "id": "i4", "name": "D", "slug": "", "baseUrl": "https://d.example.com", "access": true, "color": null, "description": null, "iconUrl": null },
+      { "id": "i5", "name": "E", "slug": "", "baseUrl": "https://e.example.com", "access": true, "color": null, "description": null, "iconUrl": null }
+    ]
+  }
 ]
