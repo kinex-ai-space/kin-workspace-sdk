@@ -197,6 +197,14 @@ const claims = await clerk.verify(bearerToken(req.headers.authorization));
 
 A status-only request (`isActive: true` without `assignments`) is how the Hub re-enables a user. Treating it as a grant update would remove every grant the user had.
 
+## Flutter (`flutter/`)
+
+A Flutter plugin for iOS and Android apps. It signs the user in with the native Clerk SDKs and gives the app the same Hub behaviour as the React hooks: access gate, app switcher, profile, language and tokens.
+
+Install, setup and usage are in the [Flutter guide](flutter/README.md).
+
+**Releases:** tags are `flutter-v<semver>`. CI runs on Linux and only runs `flutter analyze` and `flutter test`; it does not build the iOS or Android native code.
+
 ## Develop
 
 ```bash

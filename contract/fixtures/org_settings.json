@@ -1,0 +1,28 @@
+[
+  {
+    "name": "full settings",
+    "publicMetadata": { "org_settings": { "default_language": "vi", "default_time_zone": "Asia/Ho_Chi_Minh", "require_two_factor": true } },
+    "expected": { "defaultLanguage": "vi", "defaultTimeZone": "Asia/Ho_Chi_Minh" }
+  },
+  {
+    "name": "unknown language",
+    "publicMetadata": { "org_settings": { "default_language": "fr" } },
+    "expected": { "defaultLanguage": null, "defaultTimeZone": null }
+  },
+  {
+    "name": "unknown time zone",
+    "publicMetadata": { "org_settings": { "default_time_zone": "Mars/Base" } },
+    "expected": { "defaultLanguage": null, "defaultTimeZone": null },
+    "expectedDart": { "defaultLanguage": null, "defaultTimeZone": "Mars/Base" }
+  },
+  {
+    "name": "org_settings is not an object",
+    "publicMetadata": { "org_settings": [] },
+    "expected": { "defaultLanguage": null, "defaultTimeZone": null }
+  },
+  {
+    "name": "null metadata",
+    "publicMetadata": null,
+    "expected": { "defaultLanguage": null, "defaultTimeZone": null }
+  }
+]

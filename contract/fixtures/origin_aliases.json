@@ -1,0 +1,6 @@
+[
+  { "name": "null", "raw": null, "expected": [] },
+  { "name": "empty string", "raw": "", "expected": [] },
+  { "name": "trims and splits", "raw": " https://a.example.com , http://localhost:5173 ", "expected": ["https://a.example.com", "http://localhost:5173"] },
+  { "name": "drops values that are not absolute URLs", "raw": "https://a.example.com,not-a-url,,/relative", "expected": ["https://a.example.com"] }
+]

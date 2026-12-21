@@ -1,0 +1,40 @@
+{
+  "en": {
+    "welcome": "Welcome back, {name}",
+    "myProfile": "My profile",
+    "accountMenu": "Account menu",
+    "signOut": "Sign out",
+    "switchApp": "Switch app",
+    "yourApps": "Your applications",
+    "appCurrent": "Current",
+    "appAvailable": "Available",
+    "appNoAccess": "No access",
+    "openHub": "Open Workspace Hub",
+    "noAccess": "You don't have access to this app",
+    "askAdmin": "Ask your administrator for access.",
+    "notResponding": "Not responding",
+    "loading": "Loading",
+    "search": "Search",
+    "settings": "Settings",
+    "help": "Help"
+  },
+  "vi": {
+    "welcome": "Chào mừng trở lại, {name}",
+    "myProfile": "Hồ sơ của tôi",
+    "accountMenu": "Menu tài khoản",
+    "signOut": "Đăng xuất",
+    "switchApp": "Chuyển ứng dụng",
+    "yourApps": "Ứng dụng của bạn",
+    "appCurrent": "Đang mở",
+    "appAvailable": "Có quyền",
+    "appNoAccess": "Chưa có quyền",
+    "openHub": "Mở Workspace Hub",
+    "noAccess": "Bạn không có quyền truy cập ứng dụng này",
+    "askAdmin": "Hãy liên hệ quản trị viên để được cấp quyền.",
+    "notResponding": "Không phản hồi",
+    "loading": "Đang tải",
+    "search": "Tìm kiếm",
+    "settings": "Cài đặt",
+    "help": "Trợ giúp"
+  }
+}
