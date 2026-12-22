@@ -122,6 +122,25 @@ type Action struct {
 	Locked bool `json:"locked,omitempty"`
 }
 
+// AuthClerkBearer means the caller forwards the signed-in person's Clerk session token as
+// "Authorization: Bearer <token>", so the call runs with that person's own access in the
+// app that offers the service, never more.
+const AuthClerkBearer = "clerk_bearer"
+
+// Service is an API an app offers to other Kin apps (not to the Hub), declared in its
+// manifest under a name such as "tasks". The Hub hands the services of every app to the
+// others; read them with package integrations.
+type Service struct {
+	// Version changes when an endpoint changes in a way callers must notice.
+	Version int `json:"version"`
+	// Auth is how a caller authenticates. AuthClerkBearer is the only kind so far.
+	Auth        string `json:"auth"`
+	Description string `json:"description,omitempty"`
+	// Endpoints maps a stable name to "METHOD /path", relative to the app's apiUrl. A
+	// {name} segment is filled in by the caller, e.g. "updateTask": "PATCH /tasks/{id}".
+	Endpoints map[string]string `json:"endpoints"`
+}
+
 // App identifies the app in its manifest.
 type App struct {
 	Slug string `json:"slug,omitempty"`
@@ -142,6 +161,9 @@ type Manifest struct {
 	ExistingUsersSource *OptionsSource  `json:"existingUsersSource,omitempty"`
 	// Actions is the app's action catalogue (optional). An app that omits it is still valid.
 	Actions []Action `json:"actions,omitempty"`
+	// Services are the APIs the app offers to other Kin apps, by name (optional). Include
+	// them in what Version hashes, so the Hub re-reads the manifest when they change.
+	Services map[string]Service `json:"services,omitempty"`
 }
 
 // Version is a short content hash of v (typically the surfaces), so the manifest
