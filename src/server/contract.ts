@@ -78,6 +78,39 @@ export interface KinAction {
   locked?: boolean;
 }
 
+/**
+ * The caller forwards the signed-in person's Clerk session token as
+ * `Authorization: Bearer <token>`, so the call runs with that person's own access.
+ */
+export const KIN_AUTH_CLERK_BEARER = "clerk_bearer";
+
+/**
+ * An API an app offers to other Kin apps (not to the Hub), declared in its manifest under
+ * a name such as "tasks". The Hub hands the services of every app to the others.
+ */
+export interface KinService {
+  /** Changes when an endpoint changes in a way callers must notice. */
+  version: number;
+  /** How a caller authenticates; `KIN_AUTH_CLERK_BEARER` is the only kind so far. */
+  auth: string;
+  description?: string;
+  /** Stable name → "METHOD /path", relative to the app's apiUrl; `{name}` segments are filled in by the caller. */
+  endpoints: Record<string, string>;
+}
+
+/** One other app and the services it offers, as the Hub lists them for an app. */
+export interface KinIntegrationApp {
+  slug: string;
+  /** The app's API base URL; endpoint paths are relative to it. */
+  apiBase: string;
+  services: Record<string, KinService>;
+}
+
+/** The Hub's answer to GET /kin/apps/:slug/integrations. */
+export interface KinIntegrationsResponse {
+  apps: KinIntegrationApp[];
+}
+
 export interface KinManifest {
   /** Bump when surfaces change; `manifestVersion()` computes a content hash. */
   version: string;
@@ -89,6 +122,8 @@ export interface KinManifest {
   existingUsersSource?: KinOptionsSource;
   /** The app's action catalogue (optional). */
   actions?: KinAction[];
+  /** APIs the app offers to other Kin apps, by name (optional). Include them in the version hash. */
+  services?: Record<string, KinService>;
 }
 
 export interface KinScopedRoleEntry {
