@@ -18,6 +18,7 @@ If an app set `GOPRIVATE=github.com/kinex-ai-space/*` while the repository was p
 | `actas`     | Lets the Hub act as a user, as the MCP gateway does: internal key plus `x-user-clerk-id` → your resolver → context. Your handler then serves with that user's own permissions.                                                                                                                    |
 | `kintest`   | `kintest.Run(t, handler, opts)` runs the contract checks the Hub relies on.                                                                                                                                                                                                                       |
 | `kinmcp`    | `kinmcp.NotifyToolsChanged(ctx, cfg)` tells the Hub, in the background on start-up, to re-read the app's MCP tools. Authenticated with the app's internal key; retries while the Hub is down; off when `HubAPIURL` is empty. |
+| `integrations` | Finds the APIs other Kin apps offer (`kin.Manifest.Services`): asks the Hub `GET /kin/apps/<slug>/integrations` with the app's internal key, caches the answer, keeps the last one while the Hub is down, and builds requests that forward the person's Clerk token. |
 | `orgsettings` | Company settings the Hub shares in Clerk `public_metadata.org_settings`: `FromPublicMetadata`, and `Settings.NeedsTwoStepVerification(fva)` against Clerk's `fva` claim. `clerkauth.Claims` carries `FVA` and `OrgSettings` when the `hub-api` JWT template adds `"org_settings": "{{user.public_metadata.org_settings}}"`. |
 
 ## Use
@@ -50,6 +51,38 @@ kinmcp.NotifyToolsChanged(ctx, kinmcp.Config{
 	AppSlug:        "NEXUS",
 	InternalAPIKey: cfg.InternalAPIKey,
 })
+```
+
+### Offering and calling services between apps
+
+An app declares the APIs other Kin apps may call in its manifest. Paths are relative to the app's `apiUrl`; include `Services` in what `kin.Version` hashes.
+
+```go
+manifest.Services = map[string]kin.Service{
+	"tasks": {
+		Version: 1,
+		Auth:    kin.AuthClerkBearer, // callers forward the person's Clerk session token
+		Endpoints: map[string]string{
+			"myTasks":    "GET /me/tasks",
+			"updateTask": "PATCH /tasks/{id}",
+		},
+	},
+}
+```
+
+Another app finds and calls it through the Hub. The call runs with the person's own access in the other app.
+
+```go
+apps := integrations.New(integrations.Config{
+	HubAPIURL:      cfg.WorkspaceAPIURL,
+	AppSlug:        "KIHEY",
+	InternalAPIKey: cfg.InternalAPIKey,
+	// Optional: used while the Hub has never answered (e.g. down at start-up).
+	Fallback: []integrations.App{{Slug: "NEXUS", APIBase: os.Getenv("NEXUS_API_URL"), Services: nexusServices}},
+})
+tasks, err := apps.Service(ctx, "nexus", "tasks")         // integrations.ErrNotOffered if Nexus offers none
+req, err := tasks.NewRequest(ctx, "myTasks", nil, nil, clerkToken)
+res, err := http.DefaultClient.Do(req)
 ```
 
 ### Applying `sync-user`
