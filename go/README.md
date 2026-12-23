@@ -2,10 +2,12 @@
 
 Go SDK for apps that integrate with KiNex Workspace Hub. It depends only on the standard library and `golang-jwt/jwt/v5`; it does not use gin, a Clerk SDK or any MCP library.
 
-The repository is public, so the module is fetched like any Go module, by git tag. No token or `GOPRIVATE` is needed.
+The repository is public, so the module is fetched like any Go module. No token or `GOPRIVATE` is needed.
+
+Ask for the module version, such as `@v0.5.0`, not the tag name `go/v0.5.0`: the public Go proxy refuses a tag name.
 
 ```bash
-go get github.com/kinex-ai-space/kin-workspace-sdk/go@go/v0.2.0   # tags are go/vX.Y.Z
+go get github.com/kinex-ai-space/kin-workspace-sdk/go@v0.5.0   # the git tag is go/v0.5.0
 ```
 
 If an app set `GOPRIVATE=github.com/kinex-ai-space/*` while the repository was private, remove it: it makes Go bypass the module proxy and checksum database for this module.
