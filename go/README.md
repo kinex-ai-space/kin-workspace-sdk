@@ -20,6 +20,7 @@ If an app set `GOPRIVATE=github.com/kinex-ai-space/*` while the repository was p
 | `kinmcp`    | `kinmcp.NotifyToolsChanged(ctx, cfg)` tells the Hub, in the background on start-up, to re-read the app's MCP tools. Authenticated with the app's internal key; retries while the Hub is down; off when `HubAPIURL` is empty. |
 | `integrations` | Finds the APIs other Kin apps offer (`kin.Manifest.Services`): asks the Hub `GET /kin/apps/<slug>/integrations` with the app's internal key, caches the answer, keeps the last one while the Hub is down, and builds requests that forward the person's Clerk token. |
 | `orgsettings` | Company settings the Hub shares in Clerk `public_metadata.org_settings`: `FromPublicMetadata`, and `Settings.NeedsTwoStepVerification(fva)` against Clerk's `fva` claim. `clerkauth.Claims` carries `FVA` and `OrgSettings` when the `hub-api` JWT template adds `"org_settings": "{{user.public_metadata.org_settings}}"`. |
+| `kinnotify` | The notification format apps send to people's KiHEY Activity: `Notification` (payload version 1), `Client.Notify`, which sends it to Kinex Event Ingestion with retries, and `Decode` for the KiHEY consumer. The categories an app sends are declared in the manifest (`kin.Manifest.Notifications`). |
 
 ## Use
 
