@@ -1,0 +1,65 @@
+{
+  "valid": {
+    "id": "6f1d2c1e-6a51-4f3e-9d5b-2f3a4b5c6d7e",
+    "schema_version": "1.0",
+    "source": "nexus",
+    "type": "notification.created",
+    "idempotency_key": "nexus:notif-42:user_2abc",
+    "occurred_at": "2026-12-23T03:00:00Z",
+    "received_at": "2026-12-23T03:00:01Z",
+    "trace_id": "nexus:notif-42:user_2abc",
+    "content_type": "application/json",
+    "payload": {
+      "version": 1,
+      "id": "notif-42",
+      "recipient": {
+        "clerk_user_id": "user_2abc",
+        "email": "minh@example.com"
+      },
+      "category": "task.review_requested",
+      "title": "Ha asked you to review a task",
+      "body": "Fix the lift on floor 3",
+      "actor": { "clerk_user_id": "user_9xyz", "name": "Ha" },
+      "object": {
+        "type": "task",
+        "id": "0b6f7c1a-1d2e-4f3a-8b9c-0d1e2f3a4b5c",
+        "label": "Fix the lift"
+      },
+      "link": {
+        "web_url": "https://nexus.example.com/tasks/0b6f7c1a-1d2e-4f3a-8b9c-0d1e2f3a4b5c",
+        "kihey_route": "/tasks/0b6f7c1a-1d2e-4f3a-8b9c-0d1e2f3a4b5c"
+      },
+      "relevant": true,
+      "scope": "personal",
+      "occurred_at": "2026-12-23T03:00:00Z"
+    }
+  },
+  "invalid": [
+    {
+      "name": "another event type",
+      "set": { "type": "booking.status-changed" }
+    },
+    { "name": "source is not a slug", "set": { "source": "Nexus App" } },
+    { "name": "unknown version", "setPayload": { "version": 2 } },
+    { "name": "no recipient", "setPayload": { "recipient": {} } },
+    {
+      "name": "category not lower case",
+      "setPayload": { "category": "Task.Assigned" }
+    },
+    { "name": "empty title", "setPayload": { "title": "  " } },
+    { "name": "no link", "setPayload": { "link": {} } },
+    {
+      "name": "route not a path",
+      "setPayload": { "link": { "kihey_route": "https://evil.example.com" } }
+    },
+    {
+      "name": "web url not http",
+      "setPayload": { "link": { "web_url": "javascript:alert(1)" } }
+    },
+    { "name": "unknown scope", "setPayload": { "scope": "everyone" } },
+    {
+      "name": "object without id",
+      "setPayload": { "object": { "type": "task" } }
+    }
+  ]
+}

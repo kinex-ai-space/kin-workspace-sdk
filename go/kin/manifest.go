@@ -164,6 +164,30 @@ type Manifest struct {
 	// Services are the APIs the app offers to other Kin apps, by name (optional). Include
 	// them in what Version hashes, so the Hub re-reads the manifest when they change.
 	Services map[string]Service `json:"services,omitempty"`
+	// Notifications declares what the app sends to people's KiHEY Activity (optional).
+	// Include it in what Version hashes; send them with package kinnotify.
+	Notifications *Notifications `json:"notifications,omitempty"`
+}
+
+// NotificationCategory is one kind of notification an app sends, such as "task.assigned".
+// KiHEY lists the categories in its Preferences, where people turn them on or off.
+type NotificationCategory struct {
+	// Key is the Category a notification carries: lower case, e.g. "task.assigned".
+	Key     string `json:"key"`
+	Label   string `json:"label"`
+	LabelVi string `json:"labelVi,omitempty"`
+	// DefaultOn says whether people get it until they change their Preferences.
+	DefaultOn bool `json:"defaultOn"`
+}
+
+// Notifications is the manifest block of an app that sends notifications to KiHEY.
+type Notifications struct {
+	Categories []NotificationCategory `json:"categories"`
+	// AccessCheck is "METHOD /path", relative to the app's apiUrl, that KiHEY calls with
+	// the person's Clerk token before it shows or opens what a notification points at
+	// (body {"objects":[{"type","id"}]}, answer {"allowed":[ids]}). Empty: no check, so the
+	// notification text must never reveal more than the person may see.
+	AccessCheck string `json:"accessCheck,omitempty"`
 }
 
 // Version is a short content hash of v (typically the surfaces), so the manifest
